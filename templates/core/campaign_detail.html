@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <div>
+    <h1 class="h3 mb-0">{{ campaign.name }}</h1>
+    <p class="text-muted small mb-0">
+      Ваша роль: {{ membership.get_role_display }} - код приглашения: <code>{{ campaign.invite_code }}</code>
+    </p>
+  </div>
+  <a class="btn btn-outline-secondary" href="{% url 'core:dashboard' %}">Назад</a>
+</div>
+
+<div class="alert alert-secondary">
+  <strong>Заглушка.</strong> Здесь появятся персонажи, трекер инициативы, справочники - по мере разработки...
+</div>
+
+{% if membership.role == "master" %}
+  <p class="text-muted small">
+    Код приглашения пригодится на 3 этапе разработки, когда начентся подключение игроков.
+  </p>
+{% endif %}
+{% endblock content %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <div class="card shadow-sm">
+      <div class="card-body">
+        <h1 class="h4 mb-3">Новая кампания</h1>
+        {% if error %}
+          <div class="alert alert-danger">
+            {{ error }}
+          </div>
+        {% endif %}
+        <form method="post">
+          {% csrf_token %}
+          <div class="mb-3">
+            <label class="form-label" for="name">Название</label>
+            <input class="form-control" type="text" name="name" id="name" required autofocus>
+          </div>
+          <button class="btn btn-primary w-100">Создать</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
